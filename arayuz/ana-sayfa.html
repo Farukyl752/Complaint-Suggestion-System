@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KentBildir · Adana Vatandaş Başvuru ve Şikâyet Sistemi</title>
+  <link rel="stylesheet" href="/kutuphaneler/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/sayfa-tasarimi.css">
+  <script defer src="/kutuphaneler/leaflet/leaflet.min.js"></script>
+  <script defer src="/basvuru-ekranlari.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#basvuru"><i aria-hidden="true">⌖</i>KentBildir</a>
+      <nav aria-label="Ana menü">
+        <a href="#basvuru">Başvuru oluştur</a>
+        <a href="#takip">Başvuru takibi</a>
+        <a href="#personel">Personel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. BAŞVURU OLUŞTUR -->
+    <section id="basvuru">
+      <h1>Başvuru oluştur</h1>
+      <p class="intro">Adana haritası üzerinden sorunu işaretle veya önerini ilgili belediye birimine ilet.</p>
+
+      <form id="report">
+        <div class="columns">
+          <!-- SOL: Gelişmiş Adana Haritası -->
+          <article class="map-card" id="mapCard">
+            <div class="card-head">
+              <h2>Bildirim konumu (Adana Haritası)</h2>
+              <button type="button" id="toggleExpand" class="mini-btn" title="Haritayı büyüt veya küçült">⤢ Büyüt</button>
+            </div>
+            <p class="sub-hint">Haritada noktaya tıklayın, yakınlaştırın veya aşağıdan hızlı bölge seçin.</p>
+
+            <!-- Harita Katman ve Kontrol Araç Çubuğu -->
+            <div class="map-toolbar" role="toolbar" aria-label="Harita kontrolleri">
+              <div class="layer-switch" role="group" aria-label="Harita katmanı">
+                <button type="button" class="chip active" data-layer="street">Sokak</button>
+                <button type="button" class="chip" data-layer="satellite">Uydu</button>
+                <button type="button" class="chip" data-layer="clean">Sade</button>
+              </div>
+              <div class="map-actions">
+                <button type="button" id="toggleDistricts" class="chip active" title="Seyhan, Çukurova, Yüreğir, Sarıçam sınırlarını göster">İlçeler</button>
+                <button type="button" id="locateBtn" class="chip" title="Mevcut GPS konumumu bul">⌖ Konumum</button>
+                <button type="button" id="resetAdana" class="chip" title="Adana merkez görünümüne dön">Adana</button>
+              </div>
+            </div>
+
+            <!-- Hızlı Mahalle / Bölge Seçimi -->
+            <div class="quick-jump">
+              <select id="quickZone" aria-label="Adana mahalle veya bölgeye hızlı git">
+                <option value="">Hızlı bölge / mahalle seçin (isteğe bağlı)…</option>
+              </select>
+            </div>
+
+            <!-- Etkileşimli Leaflet Harita Tuvali -->
+            <div id="map" aria-label="Adana etkileşimli başvuru haritası"></div>
+            <small id="mapNote" role="status"></small>
+
+            <label for="region">Seçilen Bölge / Adres
+              <input type="text" id="region" placeholder="Haritadan bir noktaya tıklayın..." autocomplete="off">
+            </label>
+
+            <div class="coords">
+              <label for="lat">Enlem (Lat)
+                <input type="number" id="lat" required min="-90" max="90" step="any" placeholder="37.0017">
+              </label>
+              <label for="lng">Boylam (Lng)
+                <input type="number" id="lng" required min="-180" max="180" step="any" placeholder="35.3289">
+              </label>
+            </div>
+          </article>
+
+          <!-- SAĞ: Başvuru Bilgileri -->
+          <article>
+            <h2>Başvuru bilgileri</h2>
+            <fieldset>
+              <legend>Başvuru türü</legend>
+              <div class="choices">
+                <label><input type="radio" name="kind" value="Şikâyet" checked> Şikâyet</label>
+                <label><input type="radio" name="kind" value="Öneri"> Öneri</label>
+              </div>
+            </fieldset>
+
+            <label for="category">Kategori</label>
+            <select id="category" required>
+              <option value="">Kategori seçin</option>
+            </select>
+            <small id="route" aria-live="polite"></small>
+
+            <label for="description">Açıklama</label>
+            <textarea id="description" required minlength="15" maxlength="3000" rows="7" placeholder="Nerede, ne olduğunu ve kimlerin etkilendiğini anlatın."></textarea>
+            <small>15–3000 karakter. Kişisel bilgi paylaşmayın. LLM etkinse yalnızca tür, kategori ve açıklama öncelik analizi için gönderilir.</small>
+          </article>
+        </div>
+
+        <div class="actions">
+          <span id="submitMsg" role="status"></span>
+          <button type="submit">Başvuruyu gönder →</button>
+        </div>
+      </form>
+
+      <article id="receipt" hidden role="status">
+        <h2>Başvurun alındı</h2>
+        <p id="assigned"></p>
+        <label for="receiptCode">Takip numaran</label>
+        <div class="copy-row">
+          <input id="receiptCode" readonly>
+          <button type="button" id="copyCode" class="light">Kopyala</button>
+        </div>
+        <small id="copyMsg" role="status"></small>
+        <p>Durum değişikliklerini görmek için bu numarayı sakla.</p>
+        <a class="button" href="#takip" id="openTrack">Başvurumu takip et →</a>
+        <button type="button" class="light" id="again">Yeni başvuru</button>
+      </article>
+    </section>
+
+    <!-- 2. BAŞVURU TAKİBİ -->
+    <section id="takip" hidden>
+      <h1>Başvuru takibi</h1>
+      <p class="intro">Başvurunun hangi aşamada olduğunu takip numaranla öğren.</p>
+      <article class="narrow">
+        <form id="lookup">
+          <label for="code">Takip numarası</label>
+          <input required id="code" placeholder="KB-…" autocomplete="off">
+          <button>Sorgula →</button>
+        </form>
+        <p id="trackMsg" role="status"></p>
+        <div id="result"></div>
+      </article>
+    </section>
+
+    <!-- 3. PERSONEL PANELİ -->
+    <section id="personel" hidden>
+      <h1>Personel paneli</h1>
+      <p class="intro">Başvuruları öncelik puanına ve Adana haritası üzerindeki konumlarına göre inceleyip durumu güncelleyin.</p>
+
+      <article id="loginBox" class="narrow">
+        <form id="login">
+          <label for="password">Personel parolası</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button>Giriş yap →</button>
+        </form>
+      </article>
+
+      <div id="desk" hidden>
+        <div class="tools">
+          <label>Birim
+            <select id="unit"><option value="">Tüm birimler</option></select>
+          </label>
+          <button type="button" id="reorderBtn" class="light" title="LLM / Yerel kural ile sıralamayı yeniden hesapla">✨ Öncelik Sırala</button>
+          <button type="button" id="refresh" class="light">Yenile</button>
+          <button type="button" id="logout" class="light">Çıkış</button>
+        </div>
+
+        <!-- Personel İçin Canlı Adana Öncelik Haritası -->
+        <article class="staff-map-card">
+          <div class="card-head">
+            <h2>Adana Başvuru Haritası</h2>
+            <div class="legend" aria-label="Öncelik renk göstergesi">
+              <span><i class="dot high"></i>Yüksek (70–100)</span>
+              <span><i class="dot mid"></i>Orta (40–69)</span>
+              <span><i class="dot low"></i>Rutin (0–39)</span>
+            </div>
+          </div>
+          <div id="staffMap" aria-label="Personel başvuru yoğunluk haritası"></div>
+        </article>
+
+        <div id="queue"></div>
+      </div>
+      <p id="staffMsg" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>KentBildir</strong>
+    <span>Adana Harita Tabanlı Şikâyet ve Öneri Sistemi · OpenStreetMap &amp; Leaflet</span>
+  </footer>
+</body>
+</html>

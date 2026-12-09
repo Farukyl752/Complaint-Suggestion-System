@@ -1,0 +1,543 @@
+'use strict';
+
+const $ = id => document.getElementById(id);
+const time = value => new Date(value).toLocaleString('tr-TR');
+const element = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+
+// Adana Merkez Koordinatları ve Hizmet Bölgesi Verileri
+const ADANA_CENTER = [37.0017, 35.3289];
+
+const ADANA_ZONES = [
+  {name: 'Çukurova / Güzelyalı Mah.', lat: 37.0439, lng: 35.3016, district: 'Çukurova'},
+  {name: 'Çukurova / Turgut Özal Bulvarı', lat: 37.0468, lng: 35.2932, district: 'Çukurova'},
+  {name: 'Çukurova / Yurt Mah.', lat: 37.0322, lng: 35.2845, district: 'Çukurova'},
+  {name: 'Çukurova / Seyhan Baraj Gölü', lat: 37.0585, lng: 35.3292, district: 'Çukurova'},
+  {name: 'Seyhan / Baraj Yolu', lat: 37.0195, lng: 35.3168, district: 'Seyhan'},
+  {name: 'Seyhan / Gazipaşa Bulvarı', lat: 37.0038, lng: 35.3176, district: 'Seyhan'},
+  {name: 'Seyhan / Ziyapaşa & Reşatbey', lat: 36.9968, lng: 35.3258, district: 'Seyhan'},
+  {name: 'Seyhan / Merkez Park', lat: 37.0012, lng: 35.3358, district: 'Seyhan'},
+  {name: 'Seyhan / Atatürk Parkı', lat: 36.9927, lng: 35.3210, district: 'Seyhan'},
+  {name: 'Seyhan / Küçüksaat & Kuruköprü', lat: 36.9866, lng: 35.3264, district: 'Seyhan'},
+  {name: 'Seyhan / Tarihi Taşköprü', lat: 36.9862, lng: 35.3351, district: 'Seyhan'},
+  {name: 'Sarıçam / Balcalı (Çukurova Üni.)', lat: 37.0593, lng: 35.3562, district: 'Sarıçam'},
+  {name: 'Sarıçam / Osmangazi Mah.', lat: 37.0298, lng: 35.3821, district: 'Sarıçam'},
+  {name: 'Yüreğir / Yavuzlar & Köprülü', lat: 36.9965, lng: 35.3468, district: 'Yüreğir'},
+  {name: 'Yüreğir / Atakent Mah.', lat: 36.9888, lng: 35.3592, district: 'Yüreğir'},
+  {name: 'Yüreğir / Kozan Yolu', lat: 37.0068, lng: 35.3675, district: 'Yüreğir'}
+];
+
+// Adana 4 Merkez İlçe Temsili Sınır Poligonları
+const ADANA_DISTRICTS = [
+  {
+    name: 'Çukurova',
+    color: '#0284c7',
+    coords: [[37.024, 35.245], [37.080, 35.245], [37.080, 35.336], [37.036, 35.332], [37.024, 35.318]]
+  },
+  {
+    name: 'Seyhan',
+    color: '#12574e',
+    coords: [[36.955, 35.250], [37.024, 35.250], [37.024, 35.334], [36.996, 35.339], [36.955, 35.333]]
+  },
+  {
+    name: 'Sarıçam',
+    color: '#15803d',
+    coords: [[37.018, 35.338], [37.082, 35.338], [37.082, 35.425], [37.018, 35.425]]
+  },
+  {
+    name: 'Yüreğir',
+    color: '#d97706',
+    coords: [[36.955, 35.335], [37.018, 35.338], [37.018, 35.415], [36.955, 35.415]]
+  }
+];
+
+let config, secret = '', rows = [];
+let secilenKonum = null;
+let marker = null;
+let geocodeSeq = 0;
+
+// 1. Etkileşimli Adana Haritasını Kur (Leaflet + Çoklu Gerçek Harita Katmanları)
+const map = L.map('map', {
+  center: ADANA_CENTER,
+  zoom: 12,
+  minZoom: 9,
+  maxZoom: 19
+});
+
+const baseLayers = {
+  street: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }),
+  satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri'
+  }),
+  clean: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  })
+};
+
+let activeLayerKey = 'street';
+baseLayers.street.on('tileerror', () => {
+  $('mapNote').textContent = 'Harita altlığı yüklenemedi (çevrimdışı mod). Adana ilçe bölgelerine tıklayabilir veya koordinat girebilirsiniz.';
+}).addTo(map);
+
+// İlçe Sınır Katmanı (Tıklanabilir)
+const districtLayer = L.layerGroup().addTo(map);
+for (const d of ADANA_DISTRICTS) {
+  const poly = L.polygon(d.coords, {
+    color: d.color,
+    weight: 1.8,
+    dashArray: '5 5',
+    fillColor: d.color,
+    fillOpacity: 0.08
+  });
+  poly.bindTooltip(d.name, {direction: 'center', className: 'district-label', sticky: false});
+  poly.on('mouseover', () => poly.setStyle({fillOpacity: 0.16, weight: 2.5}));
+  poly.on('mouseout', () => poly.setStyle({fillOpacity: 0.08, weight: 1.8}));
+  poly.on('click', e => selectLocation(e.latlng.lat, e.latlng.lng, {districtHint: d.name}));
+  poly.addTo(districtLayer);
+}
+
+// Hızlı Bölge / Mahalle Seçiciyi Doldur
+for (let i = 0; i < ADANA_ZONES.length; i++) {
+  const z = ADANA_ZONES[i];
+  $('quickZone').add(new Option(z.name, String(i)));
+}
+
+// Yakın Adana Bölgesini Çevrimdışı Hesapla (Haversine)
+function detectLocalAdanaRegion(lat, lng, districtHint = '') {
+  let nearest = null;
+  let minDist = Infinity;
+  for (const z of ADANA_ZONES) {
+    const dLat = (lat - z.lat) * 111;
+    const dLng = (lng - z.lng) * 89;
+    const km = Math.hypot(dLat, dLng);
+    if (km < minDist) {
+      minDist = km;
+      nearest = z;
+    }
+  }
+  if (nearest && minDist <= 8) return `Adana - ${nearest.name}`;
+  if (districtHint) return `Adana - ${districtHint}`;
+  if (lat >= 36.5 && lat <= 38.4 && lng >= 34.7 && lng <= 36.4) return 'Adana';
+  return `Konum (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+}
+
+// Çevrimiçi İse Gerçek Sokak/Mahalle Adını Zenginleştir (Nominatim Reverse Geocode)
+async function enrichRegionName(lat, lng, seq) {
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=tr`;
+    const res = await fetch(url, {signal: AbortSignal.timeout(2500)});
+    if (!res.ok) return;
+    const data = await res.json();
+    if (seq !== geocodeSeq || !data.address) return;
+    const a = data.address;
+    const il = a.province || a.city || 'Adana';
+    const ilce = a.town || a.city_district || a.county || a.municipality || '';
+    const mahalle = a.suburb || a.neighbourhood || a.quarter || a.village || '';
+    const sokak = a.road || a.pedestrian || '';
+    const parts = [il, [ilce, mahalle].filter(Boolean).join(' / '), sokak].filter(Boolean);
+    if (parts.length >= 2) {
+      const fullAddress = parts.join(' · ').slice(0, 180);
+      $('region').value = fullAddress;
+      if (secilenKonum) secilenKonum.bolge = fullAddress;
+      if (marker) marker.bindPopup(`<strong>📍 ${fullAddress}</strong><br>${lat.toFixed(5)}, ${lng.toFixed(5)}`).openPopup();
+    }
+  } catch { /* Çevrimdışı veya zaman aşımı durumunda yerel Adana bölge adı kalır */ }
+}
+
+const pinIcon = L.divIcon({
+  className: 'kb-pin-wrap',
+  html: '<div class="kb-pin"></div>',
+  iconSize: [24, 24],
+  iconAnchor: [12, 24],
+  popupAnchor: [0, -24]
+});
+
+function mark(lat, lng, label) {
+  if (marker) marker.setLatLng([lat, lng]);
+  else marker = L.marker([lat, lng], {icon: pinIcon}).addTo(map);
+  if (label) marker.bindPopup(`<strong>📍 ${label}</strong><br>${lat.toFixed(5)}, ${lng.toFixed(5)}`).openPopup();
+}
+
+// Konum Seçim Callback Fonksiyonu (Harita Tıklaması, Hızlı Bölge, GPS ve Manuel Giriş)
+function selectLocation(rawLat, rawLng, {explicitLabel = '', districtHint = '', flyZoom = 0, skipReverse = false} = {}) {
+  const lat = Number(rawLat.toFixed(6));
+  const lng = Number(rawLng.toFixed(6));
+  const label = explicitLabel || detectLocalAdanaRegion(lat, lng, districtHint);
+
+  secilenKonum = {bolge: label, lat, lng};
+  $('lat').value = lat;
+  $('lng').value = lng;
+  $('region').value = label;
+  $('mapNote').textContent = `Seçilen nokta: ${label} (${lat}, ${lng})`;
+
+  mark(lat, lng, label);
+  if (flyZoom) map.flyTo([lat, lng], flyZoom, {duration: 0.7});
+
+  if (!skipReverse) {
+    geocodeSeq += 1;
+    enrichRegionName(lat, lng, geocodeSeq);
+  }
+}
+
+map.on('click', e => {
+  const point = e.latlng.wrap();
+  selectLocation(point.lat, point.lng);
+});
+
+// Manuel Enlem/Boylam Değişikliğinde Harita İşaretçisini Taşı (Rapor Bölüm 3.2)
+for (const id of ['lat', 'lng']) {
+  $(id).addEventListener('change', () => {
+    if ($('lat').validity.valid && $('lng').validity.valid && $('lat').value !== '' && $('lng').value !== '') {
+      const lat = Number($('lat').value);
+      const lng = Number($('lng').value);
+      selectLocation(lat, lng, {flyZoom: Math.max(map.getZoom(), 14)});
+    }
+  });
+}
+
+// Katman Değiştirici (Sokak / Uydu / Sade)
+for (const btn of document.querySelectorAll('[data-layer]')) {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.layer;
+    if (key === activeLayerKey) return;
+    map.removeLayer(baseLayers[activeLayerKey]);
+    baseLayers[key].addTo(map);
+    activeLayerKey = key;
+    for (const b of document.querySelectorAll('[data-layer]')) b.classList.toggle('active', b === btn);
+  });
+}
+
+// İlçe Sınırlarını Aç/Kapat
+$('toggleDistricts').onclick = () => {
+  const active = $('toggleDistricts').classList.toggle('active');
+  if (active) districtLayer.addTo(map);
+  else map.removeLayer(districtLayer);
+};
+
+// Hızlı Bölge Seçimi
+$('quickZone').onchange = () => {
+  const idx = $('quickZone').value;
+  if (idx === '') return;
+  const z = ADANA_ZONES[Number(idx)];
+  if (z) selectLocation(z.lat, z.lng, {explicitLabel: `Adana - ${z.name}`, flyZoom: 15, skipReverse: true});
+};
+
+// Adana Merkezine Dön
+$('resetAdana').onclick = () => {
+  map.flyTo(ADANA_CENTER, 12, {duration: 0.6});
+};
+
+// Mevcut Konumum (GPS)
+$('locateBtn').onclick = () => {
+  if (!navigator.geolocation) {
+    $('mapNote').textContent = 'Tarayıcınız konum servisini desteklemiyor.';
+    return;
+  }
+  $('mapNote').textContent = 'Konumunuz alınıyor…';
+  navigator.geolocation.getCurrentPosition(
+    pos => selectLocation(pos.coords.latitude, pos.coords.longitude, {flyZoom: 16}),
+    () => $('mapNote').textContent = 'Konum izni alınamadı. Haritadan manuel tıklayarak seçebilirsiniz.',
+    {timeout: 6000}
+  );
+};
+
+// Haritayı Büyüt / Küçült
+$('toggleExpand').onclick = () => {
+  const expanded = $('mapCard').classList.toggle('expanded');
+  $('toggleExpand').textContent = expanded ? '⤡ Küçült' : '⤢ Büyüt';
+  setTimeout(() => map.invalidateSize(), 150);
+};
+
+// 2. Konum ve Şikâyeti Sunucuya Gönderen Callback Fonksiyonu
+async function sikayetCallback(veri) {
+  return await api('reports', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(veri)
+  });
+}
+
+// 3. Sekme Yönlendirmesi (#basvuru, #takip, #personel)
+let staffMap = null;
+let staffMarkersLayer = null;
+
+function ensureStaffMap() {
+  if (staffMap) {
+    setTimeout(() => staffMap.invalidateSize(), 80);
+    return;
+  }
+  staffMap = L.map('staffMap', {center: ADANA_CENTER, zoom: 12});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(staffMap);
+  staffMarkersLayer = L.layerGroup().addTo(staffMap);
+}
+
+function navigate() {
+  const pages = ['basvuru', 'takip', 'personel'];
+  const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : pages[0];
+  for (const id of pages) $(id).hidden = id !== page;
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  if (page === 'basvuru') setTimeout(() => map.invalidateSize(), 60);
+  if (page === 'personel' && !$('desk').hidden) ensureStaffMap();
+}
+window.addEventListener('hashchange', navigate);
+navigate();
+
+async function api(path, options) {
+  const response = await fetch('/api/' + path, options);
+  const result = await response.json();
+  if (!response.ok) throw Error(result.error || 'İşlem tamamlanamadı.');
+  return result;
+}
+
+async function init() {
+  config = await api('config');
+  for (const [category, unit] of Object.entries(config.departments)) {
+    $('category').add(new Option(category, category));
+    $('unit').add(new Option(unit, unit));
+  }
+}
+init().catch(() => $('submitMsg').textContent = 'Bağlantı kurulamadı. Sayfayı yenileyin.');
+
+$('category').onchange = () => $('route').textContent = config.departments[$('category').value] ? 'Yönlendirilecek birim: ' + config.departments[$('category').value] : '';
+
+// Başvuru Gönderimi
+$('report').onsubmit = async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  button.disabled = true;
+  $('submitMsg').textContent = 'Başvurunuz işleniyor…';
+  try {
+    const report = {
+      kind: new FormData($('report')).get('kind'),
+      category: $('category').value,
+      description: $('description').value,
+      lat: Number($('lat').value),
+      lng: Number($('lng').value),
+      region: $('region').value.trim()
+    };
+    const r = await sikayetCallback(report);
+    $('assigned').textContent = 'İlgili birim: ' + r.department + (r.region ? ' · Konum: ' + r.region : '');
+    $('receiptCode').value = r.code;
+    $('code').value = r.code;
+    $('receipt').hidden = false;
+    $('report').hidden = true;
+    $('submitMsg').textContent = '';
+    $('copyMsg').textContent = '';
+    $('receiptCode').focus();
+  } catch (e) {
+    $('submitMsg').textContent = e.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+// Tek Tıkla Takip Kodu Kopyalama
+$('copyCode').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('receiptCode').value);
+    $('copyMsg').textContent = 'Takip numarası panoya kopyalandı.';
+  } catch {
+    $('receiptCode').select();
+    $('copyMsg').textContent = 'Numara seçildi, Ctrl+C ile kopyalayabilirsiniz.';
+  }
+};
+
+$('again').onclick = () => {
+  $('receipt').hidden = true;
+  $('report').hidden = false;
+  $('report').reset();
+  $('route').textContent = '';
+  $('mapNote').textContent = '';
+  secilenKonum = null;
+  if (marker) { marker.remove(); marker = null; }
+  setTimeout(() => map.invalidateSize(), 60);
+};
+
+// 4. Başvuru Takibi
+async function lookup() {
+  $('result').replaceChildren();
+  $('trackMsg').textContent = 'Sorgulanıyor…';
+  try {
+    const r = await api('track/' + encodeURIComponent($('code').value.trim().toUpperCase()));
+    const list = element('ol', '');
+    for (const event of r.events) list.append(element('li', event.status + ' · ' + time(event.at)));
+    const meta = [r.category, r.department, r.region].filter(Boolean).join(' · ');
+    $('result').replaceChildren(
+      element('h2', r.status),
+      element('p', meta),
+      element('h3', 'İşlem geçmişi'),
+      list
+    );
+    $('trackMsg').textContent = '';
+  } catch (e) {
+    $('trackMsg').textContent = e.message;
+  }
+}
+$('openTrack').onclick = () => { $('code').value = $('receiptCode').value; lookup(); };
+$('lookup').onsubmit = e => { e.preventDefault(); lookup(); };
+
+// 5. Personel Paneli ve Adana Yoğunluk Haritası
+function staffHeaders() { return {Authorization: 'Bearer ' + secret, 'Content-Type': 'application/json'}; }
+
+function priorityBand(score) {
+  if (score >= 70) return {cls: 'high', color: '#c62828'};
+  if (score >= 40) return {cls: 'mid', color: '#d97706'};
+  return {cls: 'low', color: '#15803d'};
+}
+
+function drawQueue() {
+  $('queue').replaceChildren();
+  ensureStaffMap();
+  staffMarkersLayer.clearLayers();
+
+  const filtered = rows.filter(r => !$('unit').value || r.department === $('unit').value);
+  const bounds = [];
+
+  for (const r of filtered) {
+    const band = priorityBand(r.score);
+    const card = element('article', '');
+    card.className = 'ticket';
+    card.id = 'ticket-' + r.code;
+
+    const sourceLabel = r.model && r.source === 'LLM' ? `${r.source} (${r.model})` : r.source;
+    const tag = element('span', `Öncelik ${r.score}/100 · ${sourceLabel}`);
+    tag.className = 'tag ' + band.cls;
+
+    const meta = [r.department, r.region || `${r.lat}, ${r.lng}`, time(r.created)].filter(Boolean).join(' · ');
+
+    const actions = element('div', '');
+    actions.className = 'ticket-actions';
+
+    const showOnMap = element('button', '📍 Haritada Göster');
+    showOnMap.type = 'button';
+    showOnMap.className = 'light';
+    showOnMap.onclick = () => {
+      staffMap.flyTo([r.lat, r.lng], 15, {duration: 0.6});
+      $('staffMap').scrollIntoView({behavior: 'smooth', block: 'center'});
+    };
+    actions.append(showOnMap);
+
+    const extLink = element('a', 'OpenStreetMap ↗');
+    extLink.href = `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lng}#map=17/${r.lat}/${r.lng}`;
+    extLink.target = '_blank';
+    extLink.rel = 'noreferrer';
+    actions.append(extLink);
+
+    const next = config.statuses[config.statuses.indexOf(r.status) + 1];
+    if (next) {
+      const button = element('button', 'İlerlet → ' + next);
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          await api('staff/' + r.code, {
+            method: 'PATCH',
+            headers: staffHeaders(),
+            body: JSON.stringify({previous: r.status, status: next})
+          });
+          await refresh();
+        } catch (e) {
+          $('staffMsg').textContent = e.message;
+          button.disabled = false;
+        }
+      };
+      actions.append(button);
+    }
+
+    card.append(
+      tag,
+      element('h2', r.category + ' · ' + r.kind),
+      element('p', r.description),
+      element('small', meta),
+      element('small', r.reason),
+      element('small', r.code + ' · ' + r.status),
+      actions
+    );
+    $('queue').append(card);
+
+    // Personel Haritasına Öncelik Renkli İşaretçi Ekle
+    if (Number.isFinite(r.lat) && Number.isFinite(r.lng)) {
+      const m = L.circleMarker([r.lat, r.lng], {
+        radius: 9,
+        color: '#fff',
+        weight: 2.5,
+        fillColor: band.color,
+        fillOpacity: 0.92
+      }).addTo(staffMarkersLayer);
+
+      m.bindPopup(
+        `<strong>${r.category} (${r.score}/100)</strong><br>${r.region || ''}<br><small>${r.status} · ${sourceLabel}</small>`
+      );
+      m.on('click', () => {
+        for (const el of document.querySelectorAll('.ticket.highlight')) el.classList.remove('highlight');
+        card.classList.add('highlight');
+        card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      });
+      bounds.push([r.lat, r.lng]);
+    }
+  }
+
+  if (bounds.length > 0) {
+    staffMap.fitBounds(bounds, {padding: [35, 35], maxZoom: 14});
+  } else {
+    staffMap.setView(ADANA_CENTER, 12);
+    $('queue').append(element('p', 'Bu görünümde başvuru yok.'));
+  }
+}
+
+async function refresh() {
+  rows = await api('staff', {headers: staffHeaders()});
+  $('loginBox').hidden = true;
+  $('desk').hidden = false;
+  $('staffMsg').textContent = '';
+  drawQueue();
+}
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  secret = $('password').value;
+  try {
+    await refresh();
+    $('password').value = '';
+  } catch (e) {
+    $('staffMsg').textContent = e.message;
+    secret = '';
+  }
+};
+
+$('refresh').onclick = () => refresh().catch(e => $('staffMsg').textContent = e.message);
+
+$('reorderBtn').onclick = async () => {
+  $('reorderBtn').disabled = true;
+  $('staffMsg').textContent = 'Başvurular öncelik puanına göre yeniden analiz ediliyor…';
+  try {
+    rows = await api('staff/reorder', {method: 'POST', headers: staffHeaders(), body: '{}'});
+    $('staffMsg').textContent = 'Öncelik sıralaması güncellendi.';
+    drawQueue();
+  } catch (e) {
+    $('staffMsg').textContent = e.message;
+  } finally {
+    $('reorderBtn').disabled = false;
+  }
+};
+
+$('unit').onchange = drawQueue;
+
+$('logout').onclick = () => {
+  secret = '';
+  rows = [];
+  $('desk').hidden = true;
+  $('loginBox').hidden = false;
+  $('queue').replaceChildren();
+  $('staffMsg').textContent = '';
+  $('unit').value = '';
+};
