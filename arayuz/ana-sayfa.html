@@ -45,6 +45,7 @@
                 <button type="button" class="chip" data-layer="clean">Sade</button>
               </div>
               <div class="map-actions">
+                <button type="button" id="toggleBoundary" class="chip active" title="Adana Büyükşehir hizmet sınırını göster veya gizle">Hizmet Sınırı</button>
                 <button type="button" id="toggleDistricts" class="chip active" title="Seyhan, Çukurova, Yüreğir, Sarıçam sınırlarını göster">İlçeler</button>
                 <button type="button" id="locateBtn" class="chip" title="Mevcut GPS konumumu bul">⌖ Konumum</button>
                 <button type="button" id="resetAdana" class="chip" title="Adana merkez görünümüne dön">Adana</button>
@@ -60,6 +61,9 @@
 
             <!-- Etkileşimli Leaflet Harita Tuvali -->
             <div id="map" aria-label="Adana etkileşimli başvuru haritası"></div>
+
+            <!-- Hizmet Sınırı Durum Göstergesi -->
+            <div id="boundaryStatus" class="boundary-banner" hidden role="status" aria-live="polite"></div>
             <small id="mapNote" role="status"></small>
 
             <label for="region">Seçilen Bölge / Adres
@@ -115,8 +119,10 @@
         </div>
         <small id="copyMsg" role="status"></small>
         <p>Durum değişikliklerini görmek için bu numarayı sakla.</p>
-        <a class="button" href="#takip" id="openTrack">Başvurumu takip et →</a>
-        <button type="button" class="light" id="again">Yeni başvuru</button>
+        <div class="receipt-actions">
+          <a class="button" href="#takip" id="openTrack">Başvurumu takip et →</a>
+          <button type="button" class="light" id="again">Yeni başvuru</button>
+        </div>
       </article>
     </section>
 
@@ -142,6 +148,8 @@
 
       <article id="loginBox" class="narrow">
         <form id="login">
+          <label for="staffUser">Personel kullanıcı adı / birim hesabı</label>
+          <input id="staffUser" type="text" autocomplete="username" placeholder="admin (veya fen_isleri, temizlik…)">
           <label for="password">Personel parolası</label>
           <input id="password" type="password" autocomplete="current-password" required>
           <button>Giriş yap →</button>
@@ -149,6 +157,11 @@
       </article>
 
       <div id="desk" hidden>
+        <div class="staff-session" id="staffSession">
+          <span id="staffBadge" class="session-badge"></span>
+          <small id="staffScopeHint"></small>
+        </div>
+
         <div class="tools">
           <label>Birim
             <select id="unit"><option value="">Tüm birimler</option></select>
