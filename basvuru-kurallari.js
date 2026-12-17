@@ -8,7 +8,28 @@ export const departments = Object.freeze({
   'Toplu ulaşım': 'Ulaşım Hizmetleri Müdürlüğü',
   'Diğer': 'Vatandaş İletişim Birimi'
 });
+
+export const allDepartments = Object.freeze(Object.values(departments));
 export const statuses = ['Alındı', 'İnceleniyor', 'İşlemde', 'Sonuçlandı'];
+
+// Adana hizmet sınırı yaklaşık koordinat kutusu (enlem / boylam)
+export const ADANA_BOUNDS = Object.freeze({
+  minLat: 36.55,
+  maxLat: 37.65,
+  minLng: 34.75,
+  maxLng: 36.25
+});
+
+export function isWithinAdanaBounds(lat, lng) {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= ADANA_BOUNDS.minLat &&
+    lat <= ADANA_BOUNDS.maxLat &&
+    lng >= ADANA_BOUNDS.minLng &&
+    lng <= ADANA_BOUNDS.maxLng
+  );
+}
 
 export function validReport(r) {
   return Boolean(
@@ -22,6 +43,7 @@ export function validReport(r) {
     Math.abs(r.lat) <= 90 &&
     Number.isFinite(r.lng) &&
     Math.abs(r.lng) <= 180 &&
+    isWithinAdanaBounds(r.lat, r.lng) &&
     (r.region === undefined || (typeof r.region === 'string' && r.region.length <= 200))
   );
 }
@@ -29,13 +51,11 @@ export function validReport(r) {
 export async function prioritize(report, key, model = 'gpt-4o-mini', request = fetch) {
   if (key) {
     try {
-      // Gemini API anahtarı (AIza...) veya gemini modeli seçilmişse Gemini modülünü kullan
       if (String(model).startsWith('gemini') || String(key).startsWith('AIza')) {
         const geminiResult = await analyzeWithGemini(report, key, model, request);
         if (geminiResult) return geminiResult;
       }
 
-      // OpenAI Chat Completions API (koordinat ve takip kodu gönderilmez)
       const response = await request('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {Authorization: 'Bearer ' + key, 'Content-Type': 'application/json'},

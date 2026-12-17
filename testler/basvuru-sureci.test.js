@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {application} from '../sunucu.js';
 import {prioritize, validReport} from '../basvuru-kurallari.js';
 import {analyzeWithGemini, localPrioritize, orderComplaintList} from '../complaint_ordering.js';
@@ -49,6 +52,7 @@ test('1. Kayıt, otomatik atama, yetki, durum geçişi ve takip geçmişi', asyn
 
   const tracked = await (await fetch(url + 'track/' + code)).json();
   assert.deepEqual(tracked.events.map(e => e.status), ['Alındı', 'İnceleniyor', 'İşlemde', 'Sonuçlandı']);
+  assert.equal(tracked.events.at(-1).actor, 'koordinator');
   assert.equal(tracked.status, 'Sonuçlandı');
   assert.equal(tracked.description, undefined);
   assert.equal(tracked.score, undefined);
@@ -72,9 +76,15 @@ test('3. Bozuk LLM yanıtında yerel puana döner', async () => {
   assert.equal(result.source, 'Yerel kural');
 });
 
-test('4. Kategori ve konum sınırları denetlenir', () => {
+test('4. Kategori, Adana hizmet sınırı ve konum sınırları denetlenir', () => {
   assert.ok(validReport({...report, kind: 'Öneri'}));
-  for (const fields of [{category: 'constructor'}, {lng: 181}, {lat: -91}, {description: 'Kısa'}]) {
+  for (const fields of [
+    {category: 'constructor'},
+    {lng: 181},
+    {lat: -91},
+    {lat: 41.0082, lng: 28.9784}, // İstanbul - Adana sınırı dışı
+    {description: 'Kısa'}
+  ]) {
     assert.ok(!validReport({...report, ...fields}));
   }
 });
@@ -111,4 +121,101 @@ test('6. Gemini LLM analizi (koordinatsız payload) ve toplu sıralama', async (
   assert.equal(ordered[0].score, 85);
   assert.equal(ordered[1].score, 50);
   assert.equal(ordered[2].score, 25);
+});
+
+test('7. Birim izolasyonu (403), yeniden atama ve actor kaydı', async t => {
+  const staffAccounts = {
+    'fen-isleri': {username: 'fen_personel', token: 'fen-tok'},
+    'temizlik-isleri': {username: 'temizlik_personel', token: 'temizlik-tok'}
+  };
+  const server = application({database: ':memory:', password: 'admin-pass', staffAccounts});
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  t.after(() => new Promise(done => server.close(done)));
+  const url = 'http://127.0.0.1:' + server.address().port + '/api/';
+
+  const createRes = await fetch(url + 'reports', {
+    method: 'POST',
+    body: JSON.stringify(report) // Fen İşleri Müdürlüğü
+  });
+  const {code} = await createRes.json();
+
+  // Temizlik personeli kendi listesinde Fen İşleri kaydını görmemeli
+  const temizlikList = await (await fetch(url + 'staff', {
+    headers: {Authorization: 'Bearer temizlik-tok'}
+  })).json();
+  assert.equal(temizlikList.length, 0);
+
+  // Temizlik personeli başka birimin kaydını güncelleyemez -> 403
+  const forbiddenPatch = await fetch(url + 'staff/' + code, {
+    method: 'PATCH',
+    headers: {Authorization: 'Bearer temizlik-tok'},
+    body: JSON.stringify({previous: 'Alındı', status: 'İnceleniyor'})
+  });
+  assert.equal(forbiddenPatch.status, 403);
+
+  // Fen personeli kaydı İnceleniyor'a alır -> actor kaydedilir
+  const allowedPatch = await fetch(url + 'staff/' + code, {
+    method: 'PATCH',
+    headers: {Authorization: 'Bearer fen-tok'},
+    body: JSON.stringify({previous: 'Alındı', status: 'İnceleniyor'})
+  });
+  assert.equal(allowedPatch.status, 200);
+
+  // Yanlış kategorili başvuru yeniden atanır -> actor ve hedef birim kaydedilir
+  const reassignRes = await fetch(url + 'staff/' + code + '/reassign', {
+    method: 'PATCH',
+    headers: {Authorization: 'Bearer fen-tok'},
+    body: JSON.stringify({category: 'Atık ve temizlik'})
+  });
+  assert.equal(reassignRes.status, 200);
+  const reassigned = await reassignRes.json();
+  assert.equal(reassigned.department, 'Temizlik İşleri Müdürlüğü');
+  assert.equal(reassigned.actor, 'fen_personel');
+
+  // Artık temizlik personeli kaydı görebilir
+  const temizlikAfter = await (await fetch(url + 'staff', {
+    headers: {Authorization: 'Bearer temizlik-tok'}
+  })).json();
+  assert.equal(temizlikAfter.length, 1);
+  assert.equal(temizlikAfter[0].code, code);
+
+  const tracked = await (await fetch(url + 'track/' + code)).json();
+  assert.equal(tracked.events[1].actor, 'fen_personel');
+  assert.match(tracked.events[2].status, /Yeniden Atandı/);
+  assert.equal(tracked.events[2].actor, 'fen_personel');
+});
+
+test('8. Sınır dışı koordinat (400) ve disk kalıcılığı', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'kentbildir-'));
+  const dbPath = join(dir, 'kent.sqlite');
+  t.after(() => rmSync(dir, {recursive: true, force: true}));
+
+  const s1 = application({database: dbPath, password: 'admin-pass'});
+  await new Promise(done => s1.listen(0, '127.0.0.1', done));
+  const url1 = 'http://127.0.0.1:' + s1.address().port + '/api/';
+
+  const outOfBounds = await fetch(url1 + 'reports', {
+    method: 'POST',
+    body: JSON.stringify({...report, lat: 39.9334, lng: 32.8597})
+  });
+  assert.equal(outOfBounds.status, 400);
+
+  const okRes = await fetch(url1 + 'reports', {
+    method: 'POST',
+    body: JSON.stringify(report)
+  });
+  assert.equal(okRes.status, 201);
+  const {code} = await okRes.json();
+
+  await new Promise(done => s1.close(done));
+
+  // Yeni sunucu örneği aynı SQLite dosyasından veriyi okumalı
+  const s2 = application({database: dbPath, password: 'admin-pass'});
+  await new Promise(done => s2.listen(0, '127.0.0.1', done));
+  t.after(() => new Promise(done => s2.close(done)));
+  const url2 = 'http://127.0.0.1:' + s2.address().port + '/api/';
+
+  const tracked = await (await fetch(url2 + 'track/' + code)).json();
+  assert.equal(tracked.code, code);
+  assert.equal(tracked.department, 'Fen İşleri Müdürlüğü');
 });

@@ -4,20 +4,20 @@ const $ = id => document.getElementById(id);
 const time = value => new Date(value).toLocaleString('tr-TR');
 const element = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 
-// Adana Merkez Koordinatları ve Hizmet Sınırı (Jurisdiction) Tanımı
+// Adana Merkez Koordinatları ve Hizmet Sınırı (ADANA_BOUNDS ile uyumlu)
 const ADANA_CENTER = [37.0017, 35.3289];
 const ADANA_SERVICE_BOUNDS = {
   minLat: 36.55,
-  maxLat: 38.35,
+  maxLat: 37.65,
   minLng: 34.75,
-  maxLng: 36.40
+  maxLng: 36.25
 };
 
 const ADANA_SERVICE_POLYGON = [
-  [36.55, 34.75],
-  [38.35, 34.75],
-  [38.35, 36.40],
-  [36.55, 36.40]
+  [ADANA_SERVICE_BOUNDS.minLat, ADANA_SERVICE_BOUNDS.minLng],
+  [ADANA_SERVICE_BOUNDS.maxLat, ADANA_SERVICE_BOUNDS.minLng],
+  [ADANA_SERVICE_BOUNDS.maxLat, ADANA_SERVICE_BOUNDS.maxLng],
+  [ADANA_SERVICE_BOUNDS.minLat, ADANA_SERVICE_BOUNDS.maxLng]
 ];
 
 const ADANA_ZONES = [
@@ -39,7 +39,6 @@ const ADANA_ZONES = [
   {name: 'Yüreğir / Kozan Yolu', lat: 37.0068, lng: 35.3675, district: 'Yüreğir'}
 ];
 
-// Adana 4 Merkez İlçe Temsili Sınır Poligonları
 const ADANA_DISTRICTS = [
   {
     name: 'Çukurova',
@@ -63,7 +62,16 @@ const ADANA_DISTRICTS = [
   }
 ];
 
-let config, secret = '', staffUsername = '', staffDepartment = '', rows = [];
+const UNIT_TO_SLUG = {
+  'Fen İşleri Müdürlüğü': 'fen-isleri',
+  'Temizlik İşleri Müdürlüğü': 'temizlik-isleri',
+  'Park ve Bahçeler Müdürlüğü': 'park-bahceler',
+  'Su ve Kanalizasyon Birimi': 'su-kanalizasyon',
+  'Ulaşım Hizmetleri Müdürlüğü': 'ulasim-hizmetleri',
+  'Vatandaş İletişim Birimi': 'vatandas-iletisim'
+};
+
+let config, secret = '', staffUsername = '', staffDepartment = '', staffRole = '', rows = [];
 let secilenKonum = null;
 let marker = null;
 let geocodeSeq = 0;
@@ -79,7 +87,6 @@ function isWithinAdanaServiceArea(lat, lng) {
   );
 }
 
-// 1. Etkileşimli Adana Haritasını Kur (Leaflet + Çoklu Gerçek Harita Katmanları)
 const map = L.map('map', {
   center: ADANA_CENTER,
   zoom: 12,
@@ -107,7 +114,6 @@ baseLayers.street.on('tileerror', () => {
   $('mapNote').textContent = 'Harita altlığı yüklenemedi (çevrimdışı mod). Adana ilçe bölgelerine tıklayabilir veya koordinat girebilirsiniz.';
 }).addTo(map);
 
-// Adana Hizmet Sınırı Katmanı
 const boundaryLayer = L.layerGroup().addTo(map);
 L.polygon(ADANA_SERVICE_POLYGON, {
   color: '#0f4c45',
@@ -118,7 +124,6 @@ L.polygon(ADANA_SERVICE_POLYGON, {
   interactive: false
 }).addTo(boundaryLayer);
 
-// İlçe Sınır Katmanı (Tıklanabilir)
 const districtLayer = L.layerGroup().addTo(map);
 for (const d of ADANA_DISTRICTS) {
   const poly = L.polygon(d.coords, {
@@ -135,13 +140,11 @@ for (const d of ADANA_DISTRICTS) {
   poly.addTo(districtLayer);
 }
 
-// Hızlı Bölge / Mahalle Seçiciyi Doldur
 for (let i = 0; i < ADANA_ZONES.length; i++) {
   const z = ADANA_ZONES[i];
   $('quickZone').add(new Option(z.name, String(i)));
 }
 
-// Yakın Adana Bölgesini Çevrimdışı Hesapla
 function detectLocalAdanaRegion(lat, lng, districtHint = '') {
   let nearest = null;
   let minDist = Infinity;
@@ -160,7 +163,6 @@ function detectLocalAdanaRegion(lat, lng, districtHint = '') {
   return `Hizmet Sınırı Dışı (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
 }
 
-// Çevrimiçi İse Gerçek Sokak/Mahalle Adını Zenginleştir (Nominatim Reverse Geocode)
 async function enrichRegionName(lat, lng, seq) {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=tr`;
@@ -180,7 +182,7 @@ async function enrichRegionName(lat, lng, seq) {
       if (secilenKonum) secilenKonum.bolge = fullAddress;
       if (marker) marker.bindPopup(`<strong>📍 ${fullAddress}</strong><br>${lat.toFixed(5)}, ${lng.toFixed(5)}`).openPopup();
     }
-  } catch { /* Çevrimdışı veya zaman aşımı durumunda yerel Adana bölge adı kalır */ }
+  } catch { /* Çevrimdışı modda yerel bölge adı kalır */ }
 }
 
 function makePinIcon(inBounds) {
@@ -214,9 +216,9 @@ function updateBoundaryBanner(lat, lng) {
   banner.className = 'boundary-banner ' + (inBounds ? 'in-bounds' : 'out-bounds');
   banner.replaceChildren();
   if (inBounds) {
-    banner.append(element('span', '✓ Seçilen konum Adana Büyükşehir hizmet sınırı içinde.'));
+    banner.append(element('span', '✓ Seçilen konum Adana hizmet sınırı içinde.'));
   } else {
-    banner.append(element('span', '⚠ Uyarı: Seçilen konum Adana hizmet sınırı dışında (36.55–38.35 Enlem, 34.75–36.40 Boylam).'));
+    banner.append(element('span', `⚠ Uyarı: Seçilen konum Adana hizmet sınırı dışında (${ADANA_SERVICE_BOUNDS.minLat}–${ADANA_SERVICE_BOUNDS.maxLat} Enlem, ${ADANA_SERVICE_BOUNDS.minLng}–${ADANA_SERVICE_BOUNDS.maxLng} Boylam).`));
     const backBtn = element('button', "Adana'ya Dön");
     backBtn.type = 'button';
     backBtn.className = 'mini-btn';
@@ -226,7 +228,6 @@ function updateBoundaryBanner(lat, lng) {
   return inBounds;
 }
 
-// Konum Seçim Callback Fonksiyonu (Harita Tıklaması, Hızlı Bölge, GPS ve Manuel Giriş)
 function selectLocation(rawLat, rawLng, {explicitLabel = '', districtHint = '', flyZoom = 0, skipReverse = false} = {}) {
   const lat = Number(rawLat.toFixed(6));
   const lng = Number(rawLng.toFixed(6));
@@ -253,7 +254,6 @@ map.on('click', e => {
   selectLocation(point.lat, point.lng);
 });
 
-// Manuel Enlem/Boylam Değişikliğinde Harita İşaretçisini Taşı (Rapor Bölüm 3.2)
 for (const id of ['lat', 'lng']) {
   $(id).addEventListener('change', () => {
     if ($('lat').validity.valid && $('lng').validity.valid && $('lat').value !== '' && $('lng').value !== '') {
@@ -264,7 +264,6 @@ for (const id of ['lat', 'lng']) {
   });
 }
 
-// Katman Değiştirici (Sokak / Uydu / Sade)
 for (const btn of document.querySelectorAll('[data-layer]')) {
   btn.addEventListener('click', () => {
     const key = btn.dataset.layer;
@@ -276,21 +275,18 @@ for (const btn of document.querySelectorAll('[data-layer]')) {
   });
 }
 
-// Hizmet Sınırını Aç/Kapat
 $('toggleBoundary').onclick = () => {
   const active = $('toggleBoundary').classList.toggle('active');
   if (active) boundaryLayer.addTo(map);
   else map.removeLayer(boundaryLayer);
 };
 
-// İlçe Sınırlarını Aç/Kapat
 $('toggleDistricts').onclick = () => {
   const active = $('toggleDistricts').classList.toggle('active');
   if (active) districtLayer.addTo(map);
   else map.removeLayer(districtLayer);
 };
 
-// Hızlı Bölge Seçimi
 $('quickZone').onchange = () => {
   const idx = $('quickZone').value;
   if (idx === '') return;
@@ -298,12 +294,10 @@ $('quickZone').onchange = () => {
   if (z) selectLocation(z.lat, z.lng, {explicitLabel: `Adana - ${z.name}`, flyZoom: 15, skipReverse: true});
 };
 
-// Adana Merkezine Dön
 $('resetAdana').onclick = () => {
   map.flyTo(ADANA_CENTER, 12, {duration: 0.6});
 };
 
-// Mevcut Konumum (GPS)
 $('locateBtn').onclick = () => {
   if (!navigator.geolocation) {
     $('mapNote').textContent = 'Tarayıcınız konum servisini desteklemiyor.';
@@ -317,14 +311,12 @@ $('locateBtn').onclick = () => {
   );
 };
 
-// Haritayı Büyüt / Küçült
 $('toggleExpand').onclick = () => {
   const expanded = $('mapCard').classList.toggle('expanded');
   $('toggleExpand').textContent = expanded ? '⤡ Küçült' : '⤢ Büyüt';
   setTimeout(() => map.invalidateSize(), 150);
 };
 
-// 2. Konum ve Şikâyeti Sunucuya Gönderen Callback Fonksiyonu
 async function sikayetCallback(veri) {
   return await api('reports', {
     method: 'POST',
@@ -333,7 +325,6 @@ async function sikayetCallback(veri) {
   });
 }
 
-// 3. Sekme Yönlendirmesi (#basvuru, #takip, #personel)
 let staffMap = null;
 let staffMarkersLayer = null;
 
@@ -396,7 +387,6 @@ $('category').onchange = () => {
   $('route').textContent = unit ? 'Yönlendirilecek birim: ' + unit : '';
 };
 
-// Başvuru Gönderimi
 $('report').onsubmit = async event => {
   event.preventDefault();
   const button = event.submitter;
@@ -427,7 +417,6 @@ $('report').onsubmit = async event => {
   }
 };
 
-// Tek Tıkla Takip Kodu Kopyalama
 $('copyCode').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('receiptCode').value);
@@ -450,7 +439,6 @@ $('again').onclick = () => {
   setTimeout(() => map.invalidateSize(), 60);
 };
 
-// 4. Başvuru Takibi (Actor bilgisi varsa gösterir)
 async function lookup() {
   $('result').replaceChildren();
   $('trackMsg').textContent = 'Sorgulanıyor…';
@@ -458,9 +446,8 @@ async function lookup() {
     const r = await api('track/' + encodeURIComponent($('code').value.trim().toUpperCase()));
     const list = element('ol', '');
     for (const event of r.events) {
-      const actorPart = event.actor ? ` · ${event.actor}` : '';
-      const detailPart = event.detail ? ` (${event.detail})` : '';
-      list.append(element('li', `${event.status} · ${time(event.at)}${actorPart}${detailPart}`));
+      const actorPart = event.actor ? ` · işlem yapan: ${event.actor}` : '';
+      list.append(element('li', `${event.status} · ${time(event.at)}${actorPart}`));
     }
     const meta = [r.category, r.department, r.region].filter(Boolean).join(' · ');
     $('result').replaceChildren(
@@ -477,20 +464,33 @@ async function lookup() {
 $('openTrack').onclick = () => { $('code').value = $('receiptCode').value; lookup(); };
 $('lookup').onsubmit = e => { e.preventDefault(); lookup(); };
 
-// 5. Personel Paneli (Kullanıcı Adı/Rol Rozeti, Birim Yeniden Atama & Adana Yoğunluk Haritası)
 function staffHeaders() {
-  const headers = {Authorization: 'Bearer ' + secret, 'Content-Type': 'application/json'};
-  if (staffUsername) headers['X-Staff-User'] = staffUsername;
-  return headers;
+  return {Authorization: 'Bearer ' + secret, 'Content-Type': 'application/json'};
+}
+
+function inferStaffSessionFromRows(enteredUser) {
+  const normalizedUser = (enteredUser || '').trim();
+  const distinctDepts = [...new Set(rows.map(item => item.department).filter(Boolean))];
+  if (distinctDepts.length === 1 && normalizedUser !== 'koordinator' && normalizedUser !== 'admin') {
+    staffDepartment = distinctDepts[0];
+    staffRole = 'staff';
+    staffUsername = normalizedUser || UNIT_TO_SLUG[staffDepartment] || staffDepartment;
+  } else {
+    staffDepartment = '';
+    staffRole = 'admin';
+    staffUsername = normalizedUser || 'koordinator';
+  }
 }
 
 function updateStaffSessionBar() {
-  const userLabel = staffUsername || 'admin';
-  const scopeLabel = staffDepartment ? `Birim: ${staffDepartment}` : 'Tüm Birimler (Koordinatör)';
+  const userLabel = staffUsername || 'koordinator';
+  const scopeLabel = staffDepartment
+    ? `Birim: ${staffDepartment} (Birim Hesabı)`
+    : 'Tüm Birimler (Genel Koordinatör / Admin)';
   $('staffBadge').textContent = `👤 Aktif oturum: ${userLabel} · ${scopeLabel}`;
   $('staffScopeHint').textContent = staffDepartment
-    ? 'Yalnızca kendi biriminize ait başvuruları görüntüleyip güncelleyebilirsiniz.'
-    : 'Birim filtresiyle kuyruğu daraltabilir veya yanlış yönlendirilen başvuruları doğru birime aktarabilirsiniz.';
+    ? 'Yalnızca kendi biriminize ait başvuruları görüntüleyip güncelleyebilirsiniz; diğer birimler 403 ile engellenir.'
+    : 'Tüm birimleri görüntüleyebilir, durum güncelleyebilir ve başvuruları doğru müdürlüğe aktarabilirsiniz.';
   if (staffDepartment) {
     $('unit').value = staffDepartment;
     $('unit').disabled = true;
@@ -554,6 +554,7 @@ function drawQueue() {
             headers: staffHeaders(),
             body: JSON.stringify({previous: r.status, status: next})
           });
+          $('staffMsg').textContent = `${r.code} durumu "${next}" olarak güncellendi.`;
           await refresh();
         } catch (e) {
           $('staffMsg').textContent = e.status === 403
@@ -565,7 +566,6 @@ function drawQueue() {
       actions.append(button);
     }
 
-    // Birim Yeniden Atama (Reassignment) Kontrolü — Rapor Bölüm 3.2.1
     const reassignRow = element('div', '');
     reassignRow.className = 'reassign-row';
     const reassignLabel = element('label', 'Birim yeniden ata:');
@@ -573,6 +573,7 @@ function drawQueue() {
     reassignSelect.setAttribute('aria-label', `${r.code} için yeni birim seç`);
     for (const [cat, unit] of Object.entries(config.departments)) {
       const opt = new Option(`${unit} (${cat})`, unit);
+      opt.dataset.category = cat;
       if (unit === r.department) opt.selected = true;
       reassignSelect.add(opt);
     }
@@ -580,7 +581,9 @@ function drawQueue() {
     reassignBtn.type = 'button';
     reassignBtn.className = 'mini-btn';
     reassignBtn.onclick = async () => {
+      const selectedOpt = reassignSelect.selectedOptions[0];
       const targetDepartment = reassignSelect.value;
+      const targetCategory = selectedOpt?.dataset.category || r.category;
       if (targetDepartment === r.department) {
         $('staffMsg').textContent = 'Başvuru zaten seçili birimde.';
         return;
@@ -590,18 +593,14 @@ function drawQueue() {
         await api(`staff/${r.code}/reassign`, {
           method: 'PATCH',
           headers: staffHeaders(),
-          body: JSON.stringify({department: targetDepartment})
+          body: JSON.stringify({category: targetCategory, department: targetDepartment})
         });
         $('staffMsg').textContent = `${r.code} başvurusu ${targetDepartment} birimine aktarıldı.`;
         await refresh();
       } catch (e) {
-        if (e.status === 404) {
-          $('staffMsg').textContent = 'Birim aktarma ucu (/api/staff/:code/reassign) backend tarafında henüz etkin değil (WP4 Backend).';
-        } else if (e.status === 403) {
-          $('staffMsg').textContent = 'Yetkisiz işlem (403): Bu başvuruyu başka birime aktarma yetkiniz yok.';
-        } else {
-          $('staffMsg').textContent = e.message;
-        }
+        $('staffMsg').textContent = e.status === 403
+          ? 'Yetkisiz işlem (403): Bu başvuruyu başka birime aktarma yetkiniz yok.'
+          : e.message;
       } finally {
         reassignBtn.disabled = false;
       }
@@ -620,7 +619,6 @@ function drawQueue() {
     );
     $('queue').append(card);
 
-    // Personel Haritasına Öncelik Renkli İşaretçi Ekle
     if (Number.isFinite(r.lat) && Number.isFinite(r.lng)) {
       const m = L.circleMarker([r.lat, r.lng], {
         radius: 9,
@@ -652,13 +650,14 @@ function drawQueue() {
 
 async function refresh() {
   const payload = await api('staff', {headers: staffHeaders()});
-  // Hem mevcut dizi yanıtını hem de WP4 backend'in {items, staff} yapısını destekle
   if (Array.isArray(payload)) {
     rows = payload;
+    inferStaffSessionFromRows($('staffUser').value);
   } else {
     rows = payload.items || [];
-    if (payload.staff?.department) staffDepartment = payload.staff.department;
-    if (payload.staff?.username) staffUsername = payload.staff.username;
+    staffDepartment = payload.staff?.department || '';
+    staffRole = payload.staff?.role || (staffDepartment ? 'staff' : 'admin');
+    staffUsername = payload.staff?.username || $('staffUser').value.trim() || (staffDepartment ? UNIT_TO_SLUG[staffDepartment] : 'koordinator');
   }
   $('loginBox').hidden = true;
   $('desk').hidden = false;
@@ -668,17 +667,20 @@ async function refresh() {
 
 $('login').onsubmit = async e => {
   e.preventDefault();
-  staffUsername = $('staffUser').value.trim() || 'admin';
   secret = $('password').value;
   staffDepartment = '';
+  staffRole = '';
+  staffUsername = $('staffUser').value.trim();
   try {
     await refresh();
     $('password').value = '';
     $('staffMsg').textContent = '';
-  } catch (e) {
-    $('staffMsg').textContent = e.message;
+  } catch (err) {
+    $('staffMsg').textContent = err.message;
     secret = '';
     staffUsername = '';
+    staffDepartment = '';
+    staffRole = '';
   }
 };
 
@@ -705,6 +707,7 @@ $('logout').onclick = () => {
   secret = '';
   staffUsername = '';
   staffDepartment = '';
+  staffRole = '';
   rows = [];
   $('desk').hidden = true;
   $('loginBox').hidden = false;
