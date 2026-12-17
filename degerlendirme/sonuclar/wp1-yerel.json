@@ -1,0 +1,20 @@
+{
+  "input": {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB20"
+  },
+  "offline": {
+    "time": "2026-12-16T19:37:04.829Z",
+    "http": 201,
+    "code": "KB-7CDDB1E33CD5999E5886",
+    "source": "Yerel kural",
+    "model": "local-rule",
+    "score": 85,
+    "reason": "Metinde risk bildiren bir ifade bulundu.",
+    "band": "Yüksek"
+  }
+}

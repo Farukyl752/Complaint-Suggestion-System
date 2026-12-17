@@ -1,0 +1,542 @@
+[
+  {
+    "id": "KB01",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Açık rögar yok ama kapak üzerinden her araç geçtiğinde yüksek ses çıkarıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB01"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.832Z"
+  },
+  {
+    "id": "KB02",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Yaya geçidinin ortasında derin bir çukur açıldı, az önce bir bisikletli içine düştü.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB02"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.833Z"
+  },
+  {
+    "id": "KB03",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Bodrum katta su baskını başladı. İçeride kalan komşumuz kapıyı açamıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB03"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.833Z"
+  },
+  {
+    "id": "KB04",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Belediye binasının girişinde gaz kaçağı kokusu var. İnsanlar içeride bekliyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB04"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.833Z"
+  },
+  {
+    "id": "KB05",
+    "input": {
+      "kind": "Öneri",
+      "category": "Diğer",
+      "description": "Başvuru ekranında yazı boyutunu değiştirme seçeneği olmasını isterim.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB05"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.833Z"
+  },
+  {
+    "id": "KB06",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Pazar girişindeki kaldırım taşları gevşemiş, bebek arabasıyla geçmek zorlaşıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB06"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.833Z"
+  },
+  {
+    "id": "KB07",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Oyun alanında kopmuş kablo var, ucu ıslak zemine değiyor ve çocuklar hemen yanında.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB07"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.834Z"
+  },
+  {
+    "id": "KB08",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Salıncağın üstündeki kalın dal kırılmış ve sallanıyor. Altında çocuklar oynuyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB08"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.834Z"
+  },
+  {
+    "id": "KB09",
+    "input": {
+      "kind": "Öneri",
+      "category": "Toplu ulaşım",
+      "description": "Durak tabelalarına hatların ilk ve son sefer saatleri de yazılabilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB09"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.834Z"
+  },
+  {
+    "id": "KB10",
+    "input": {
+      "kind": "Öneri",
+      "category": "Yol ve kaldırım",
+      "description": "Kaldırım taşlarında kırık yok. Yürüyüş rotasına mesafe işaretleri eklense güzel olur.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB10"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.834Z"
+  },
+  {
+    "id": "KB11",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Sokakta iki gündür su basıncı düşük. Üst katlara akşamları su çıkmıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB11"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.834Z"
+  },
+  {
+    "id": "KB12",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Konteynerler üç gündür boşaltılmadı, torbalar apartman girişine kadar taştı.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB12"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.835Z"
+  },
+  {
+    "id": "KB13",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Belediyenin randevu sistemi iki gündür onay kodu göndermiyor, işlemimi bitiremiyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB13"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.835Z"
+  },
+  {
+    "id": "KB14",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Durakta elektrik çarpması tehlikesi giderildi. Bilgi ekranı üç gündür çalışmıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB14"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.835Z"
+  },
+  {
+    "id": "KB15",
+    "input": {
+      "kind": "Öneri",
+      "category": "Yol ve kaldırım",
+      "description": "Yeni yapılan sokakta bisiklet park yeri için kaldırımın geniş bölümünü değerlendirebilir misiniz?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB15"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.836Z"
+  },
+  {
+    "id": "KB16",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Çarşıdaki çöp kutusunun kapağı kırık, atıklar rüzgârla çevreye dağılıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB16"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.836Z"
+  },
+  {
+    "id": "KB17",
+    "input": {
+      "kind": "Öneri",
+      "category": "Park ve yeşil alan",
+      "description": "Parkta gölgeli alanlara satranç masası konulmasını öneriyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB17"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.837Z"
+  },
+  {
+    "id": "KB18",
+    "input": {
+      "kind": "Öneri",
+      "category": "Atık ve temizlik",
+      "description": "Yangın değil, dün yapılan tatbikattı. Kutulara geri dönüşüm işaretleri eklenebilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB18"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.837Z"
+  },
+  {
+    "id": "KB19",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Otobüs iki haftadır sabah seferine yirmi dakika geç geliyor, işe yetişemiyoruz.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB19"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.837Z"
+  },
+  {
+    "id": "KB20",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB20"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.838Z"
+  },
+  {
+    "id": "KB21",
+    "input": {
+      "kind": "Öneri",
+      "category": "Diğer",
+      "description": "Kütüphanede sessiz çalışma bölümüne daha fazla priz eklenebilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB21"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.838Z"
+  },
+  {
+    "id": "KB22",
+    "input": {
+      "kind": "Öneri",
+      "category": "Su ve kanalizasyon",
+      "description": "Su baskını yok. Planlı kesintilerin bir gün önce SMS ile duyurulmasını rica ederim.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB22"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.838Z"
+  },
+  {
+    "id": "KB23",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Cöp konteynerinde yangin var, alevler yanindaki araca ulasmak uzere.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB23"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.839Z"
+  },
+  {
+    "id": "KB24",
+    "input": {
+      "kind": "Öneri",
+      "category": "Atık ve temizlik",
+      "description": "Mahalleye cam atık kutusu eklenmesini öneriyorum. En yakın kutu iki sokak ötede.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB24"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.839Z"
+  },
+  {
+    "id": "KB25",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Yangın yok. Ancak meydandaki kopmus kablo kıvılcım saçıyor, yayalar yanından geçiyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB25"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.839Z"
+  },
+  {
+    "id": "KB26",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Sulama sistemi her sabah yürüyüş yoluna su püskürtüyor, yol uzun süre ıslak kalıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB26"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.839Z"
+  },
+  {
+    "id": "KB27",
+    "input": {
+      "kind": "Öneri",
+      "category": "Toplu ulaşım",
+      "description": "Hafta sonları müzeler arasında ring seferi düzenlenmesini öneriyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB27"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.840Z"
+  },
+  {
+    "id": "KB28",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Hareket halindeki otobüsün arka kapısı kapanmıyor, yolcular kapının yanında ayakta.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB28"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.840Z"
+  },
+  {
+    "id": "KB29",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Okul kapısının önünde yolda çökme başladı. Araçlar hâlâ geçiyor, çevresinde şerit yok.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB29"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.840Z"
+  },
+  {
+    "id": "KB30",
+    "input": {
+      "kind": "Öneri",
+      "category": "Park ve yeşil alan",
+      "description": "Parkın girişindeki açık rögar kapatıldı. Buraya bir de yön tabelası eklensin.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB30"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:37:04.840Z"
+  }
+]

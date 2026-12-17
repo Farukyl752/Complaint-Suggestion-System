@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 node_modules/
 roles.txt
+
+# macOS
+.DS_Store
+
+# Gecici degerlendirme dosyalari
+degerlendirme/sonuclar/yedek-*.json
+degerlendirme/uyusmazliklar.json

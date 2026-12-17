@@ -1,0 +1,262 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KentBildir | Bağımsız değerlendirme</title>
+<style>body{max-width:740px;margin:auto;padding:20px;background:#eff4f6;color:#163046;font:17px/1.5 system-ui}article,header{background:white;padding:18px;margin:12px 0;border-radius:12px}header{position:sticky;top:0;border-bottom:3px solid teal}button,select{font:inherit;padding:7px;border-radius:7px}button{background:#00675f;color:white}small{color:#345b72}</style>
+<h1>KentBildir · Öncelik değerlendirmesi</h1>
+<p>Her kaydı diğer hakemle konuşmadan değerlendir. Fiziksel risk, etkilenen kişi sayısı ve zaman baskısını dikkate al. Rutin (0–39) bekleyebilir. Orta (40–69) hizmeti aksatır ve yakın zamanda müdahale gerektirir. Yüksek (70–100) acil müdahale gerektirir. Giderilmiş tehlikelerle devam eden riskleri ayır.</p>
+<header><strong id="say"></strong> <button id="indir">JSON indir</button> <small>Çıkmadan önce indir. Eksik dosya taslaktır.</small></header>
+<main></main><script>
+const rows=[
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Açık rögar yok ama kapak üzerinden her araç geçtiğinde yüksek ses çıkarıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB01"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Yaya geçidinin ortasında derin bir çukur açıldı, az önce bir bisikletli içine düştü.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB02"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Bodrum katta su baskını başladı. İçeride kalan komşumuz kapıyı açamıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB03"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Belediye binasının girişinde gaz kaçağı kokusu var. İnsanlar içeride bekliyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB04"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Diğer",
+    "description": "Başvuru ekranında yazı boyutunu değiştirme seçeneği olmasını isterim.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB05"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Pazar girişindeki kaldırım taşları gevşemiş, bebek arabasıyla geçmek zorlaşıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB06"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Oyun alanında kopmuş kablo var, ucu ıslak zemine değiyor ve çocuklar hemen yanında.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB07"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Salıncağın üstündeki kalın dal kırılmış ve sallanıyor. Altında çocuklar oynuyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB08"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Toplu ulaşım",
+    "description": "Durak tabelalarına hatların ilk ve son sefer saatleri de yazılabilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB09"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Yol ve kaldırım",
+    "description": "Kaldırım taşlarında kırık yok. Yürüyüş rotasına mesafe işaretleri eklense güzel olur.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB10"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Sokakta iki gündür su basıncı düşük. Üst katlara akşamları su çıkmıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB11"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Konteynerler üç gündür boşaltılmadı, torbalar apartman girişine kadar taştı.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB12"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Belediyenin randevu sistemi iki gündür onay kodu göndermiyor, işlemimi bitiremiyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB13"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Durakta elektrik çarpması tehlikesi giderildi. Bilgi ekranı üç gündür çalışmıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB14"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Yol ve kaldırım",
+    "description": "Yeni yapılan sokakta bisiklet park yeri için kaldırımın geniş bölümünü değerlendirebilir misiniz?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB15"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Çarşıdaki çöp kutusunun kapağı kırık, atıklar rüzgârla çevreye dağılıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB16"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Park ve yeşil alan",
+    "description": "Parkta gölgeli alanlara satranç masası konulmasını öneriyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB17"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Atık ve temizlik",
+    "description": "Yangın değil, dün yapılan tatbikattı. Kutulara geri dönüşüm işaretleri eklenebilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB18"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Otobüs iki haftadır sabah seferine yirmi dakika geç geliyor, işe yetişemiyoruz.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB19"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB20"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Diğer",
+    "description": "Kütüphanede sessiz çalışma bölümüne daha fazla priz eklenebilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB21"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Su ve kanalizasyon",
+    "description": "Su baskını yok. Planlı kesintilerin bir gün önce SMS ile duyurulmasını rica ederim.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB22"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Cöp konteynerinde yangin var, alevler yanindaki araca ulasmak uzere.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB23"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Atık ve temizlik",
+    "description": "Mahalleye cam atık kutusu eklenmesini öneriyorum. En yakın kutu iki sokak ötede.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB24"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Yangın yok. Ancak meydandaki kopmus kablo kıvılcım saçıyor, yayalar yanından geçiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB25"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Sulama sistemi her sabah yürüyüş yoluna su püskürtüyor, yol uzun süre ıslak kalıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB26"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Toplu ulaşım",
+    "description": "Hafta sonları müzeler arasında ring seferi düzenlenmesini öneriyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB27"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Hareket halindeki otobüsün arka kapısı kapanmıyor, yolcular kapının yanında ayakta.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB28"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Okul kapısının önünde yolda çökme başladı. Araçlar hâlâ geçiyor, çevresinde şerit yok.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB29"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Park ve yeşil alan",
+    "description": "Parkın girişindeki açık rögar kapatıldı. Buraya bir de yön tabelası eklensin.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB30"
+  }
+];
+const labels={};
+function update(){say.textContent=Object.values(labels).filter(Boolean).length+' / 30'}
+for(const r of rows){
+ const a=document.createElement('article');
+ const title=document.createElement('small');title.textContent=[r.id,r.kind,r.category].join(' · ');
+ const p=document.createElement('p');p.textContent=r.description;
+ const s=document.createElement('select');s.add(new Option('Öncelik seç',''));
+ for(const x of ['Rutin','Orta','Yüksek'])s.add(new Option(x,x));
+ s.onchange=()=>{labels[r.id]=s.value;update()};
+ a.append(title,p,s);document.querySelector('main').append(a)
+}
+update();indir.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(labels,null,2)],{type:'application/json'}));a.download='hakem.json';a.click()}
+</script></html>

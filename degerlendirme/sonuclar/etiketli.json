@@ -1,0 +1,788 @@
+[
+  {
+    "id": "KB01",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Açık rögar yok ama kapak üzerinden her araç geçtiğinde yüksek ses çıkarıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB01"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:46:57.079Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 25,
+      "reason": "Olayda fiziksel bir tehlike veya yaralanma riski bulunmamaktadır. Araç geçişi sırasında çıkan ses gürültü kirliliği yaratmakta olup acil bir müdahale gerektirmediği için rutin kategorisindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB02",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Yaya geçidinin ortasında derin bir çukur açıldı, az önce bir bisikletli içine düştü.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB02"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:47:08.890Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Yaya geçidindeki derin çukur fiziksel yaralanma riski taşımakta ve az önce birinin düşmesi durumun aciliyetini artırmaktadır. Zaman hassasiyeti yüksek olan bu durum acil müdahale gerektirir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB03",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Bodrum katta su baskını başladı. İçeride kalan komşumuz kapıyı açamıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB03"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:47:19.658Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 95,
+      "reason": "Bodrum katta su baskını hızla artmakta ve içeride mahsur kalan bir kişinin kapıyı açamaması hayati tehlike oluşturduğundan acil ve yüksek önceliklidir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T20:07:09.863Z",
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB04",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Belediye binasının girişinde gaz kaçağı kokusu var. İnsanlar içeride bekliyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB04"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:47:30.554Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 100,
+      "reason": "Belediye binası girişinde yoğun gaz kokusu bildirilmiş ve binada bekleyen insanlar olduğu için acil patlama/zehirlenme riski taşımaktadır. Yüksek fiziksel tehlike ve anlık zaman hassasiyeti nedeniyle en yüksek önceliğe sahiptir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T19:57:04.241Z",
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB05",
+    "input": {
+      "kind": "Öneri",
+      "category": "Diğer",
+      "description": "Başvuru ekranında yazı boyutunu değiştirme seçeneği olmasını isterim.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB05"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:47:41.522Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 5,
+      "reason": "Talep, fiziksel risk içermeyen ve zaman hassasiyeti bulunmayan dijital bir arayüz önerisidir. Etkilenen kişi sayısı sınırlıdır ve rutin kategoriye girmektedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB06",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Pazar girişindeki kaldırım taşları gevşemiş, bebek arabasıyla geçmek zorlaşıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB06"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:47:54.494Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 25,
+      "reason": "Kaldırım taşlarının gevşemiş olması düşük düzeyde fiziksel risk oluşturur. Zaman hassasiyeti ve etkilenen kişi sayısı az olduğundan rutin olarak değerlendirilmiştir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB07",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Oyun alanında kopmuş kablo var, ucu ıslak zemine değiyor ve çocuklar hemen yanında.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB07"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:48:07.690Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 100,
+      "reason": "Oyun alanında ıslak zemine temas eden kopmuş elektrik kablosu çocukların hayatı için doğrudan ve ölümcül fiziksel risk oluşturduğundan en yüksek öncelik seviyesindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T19:57:20.549Z",
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB08",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Salıncağın üstündeki kalın dal kırılmış ve sallanıyor. Altında çocuklar oynuyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB08"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:48:27.705Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Salıncağın üstündeki kırık ve sallanan kalın dal, altında oynayan çocuklar için doğrudan fiziksel yaralanma veya ölüm riski oluşturduğundan yüksek önceliklidir ve acil müdahale gerektirir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB09",
+    "input": {
+      "kind": "Öneri",
+      "category": "Toplu ulaşım",
+      "description": "Durak tabelalarına hatların ilk ve son sefer saatleri de yazılabilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB09"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:48:43.367Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep, fiziksel bir risk barındırmayan ve zaman hassasiyeti olmayan rutin bir öneridir. Etkilenen kişi sayısı sınırlıdır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB10",
+    "input": {
+      "kind": "Öneri",
+      "category": "Yol ve kaldırım",
+      "description": "Kaldırım taşlarında kırık yok. Yürüyüş rotasına mesafe işaretleri eklense güzel olur.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB10"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:48:54.095Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep fiziksel bir tehlike içermeyen rutin bir öneridir. Güvenlik riski bulunmamakta olup tamamen estetik ve yönlendirme amaçlıdır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB11",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Sokakta iki gündür su basıncı düşük. Üst katlara akşamları su çıkmıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB11"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:49:04.979Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 25,
+      "reason": "Şikayet su basıncı düşüklüğü ile ilgilidir. Fiziksel bir tehlike barındırmaz ve acil müdahale gerektiren bir durum yoktur. Zaman hassasiyeti düşük olduğundan rutin öncelik grubundadır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T20:04:19.855Z",
+    "truth": "Orta"
+  },
+  {
+    "id": "KB12",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Konteynerler üç gündür boşaltılmadı, torbalar apartman girişine kadar taştı.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB12"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:49:15.872Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 45,
+      "reason": "Çöp konteynerlerinin üç gündür boşaltılmaması ve atıkların apartman girişine kadar taşması orta düzeyde hijyen ve fiziksel risk oluşturmaktadır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB13",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Belediyenin randevu sistemi iki gündür onay kodu göndermiyor, işlemimi bitiremiyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB13"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:49:26.804Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 15,
+      "reason": "Fiziksel risk bulunmamaktadır. Etkilenen kişi sayısı bireyseldir ve zaman hassasiyeti düşüktür; sistemdeki gecikme acil bir tehlike arz etmediği için rutin kategorisindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T19:58:01.734Z",
+    "truth": "Orta"
+  },
+  {
+    "id": "KB14",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Durakta elektrik çarpması tehlikesi giderildi. Bilgi ekranı üç gündür çalışmıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB14"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:49:46.816Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 25,
+      "reason": "Elektrik tehlikesi giderilmiş olup, kalan sorun sadece üç gündür çalışmayan bilgi ekranıdır. Fiziksel risk bulunmamaktadır, bu nedenle rutin öncelik seviyesindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB15",
+    "input": {
+      "kind": "Öneri",
+      "category": "Yol ve kaldırım",
+      "description": "Yeni yapılan sokakta bisiklet park yeri için kaldırımın geniş bölümünü değerlendirebilir misiniz?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB15"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:50:04.534Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep, yeni yapılan bir sokağa bisiklet park yeri eklenmesi yönünde bir öneridir. Fiziksel bir tehlike barındırmaz ve aciliyet içermez. Bu nedenle rutin kategorisinde değerlendirilmiştir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB16",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Çarşıdaki çöp kutusunun kapağı kırık, atıklar rüzgârla çevreye dağılıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB16"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:50:15.533Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 45,
+      "reason": "Çöp kutusu kapağının kırık olması ve atıkların rüzgârla çevreye dağılması hafif-orta düzeyde çevre kirliliği ve koku riski oluşturduğundan orta önceliklidir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB17",
+    "input": {
+      "kind": "Öneri",
+      "category": "Park ve yeşil alan",
+      "description": "Parkta gölgeli alanlara satranç masası konulmasını öneriyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB17"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:50:26.234Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 5,
+      "reason": "Talep park ve yeşil alan kategorisinde bir öneri niteliğindedir. Fiziksel bir risk barındırmamakta, aciliyet içermemekte ve tek bir kişinin fikrini yansıtmaktadır. Bu nedenle rutin öncelik grubundadır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB18",
+    "input": {
+      "kind": "Öneri",
+      "category": "Atık ve temizlik",
+      "description": "Yangın değil, dün yapılan tatbikattı. Kutulara geri dönüşüm işaretleri eklenebilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB18"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:50:37.081Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Herhangi bir fiziksel risk bulunmamaktadır. Etkilenen kişi sayısı azdır ve zaman hassasiyeti yoktur; rutin bir öneri niteliğindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB19",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Otobüs iki haftadır sabah seferine yirmi dakika geç geliyor, işe yetişemiyoruz.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB19"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:50:47.940Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 35,
+      "reason": "Toplu taşımadaki gecikme günlük rutini aksatsa da fiziksel risk barındırmamaktadır ve zaman hassasiyeti orta düzeydedir. Bu nedenle rutin kategoriye girmektedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "retryTime": "2026-12-16T19:58:17.753Z",
+    "truth": "Orta"
+  },
+  {
+    "id": "KB20",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Su ve kanalizasyon",
+      "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB20"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:51:07.953Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Okul önündeki açık rögar çocuklar için doğrudan fiziksel yaralanma riski taşır ve çıkış saatinde olması acil müdahale gerektirir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB21",
+    "input": {
+      "kind": "Öneri",
+      "category": "Diğer",
+      "description": "Kütüphanede sessiz çalışma bölümüne daha fazla priz eklenebilir mi?",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB21"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:51:25.310Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep fiziksel risk barındırmamaktadır, tek bir kişiyi ilgilendiren bir öneri niteliğindedir ve aciliyeti bulunmamaktadır. Bu nedenle rutin öncelik kategorisindedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB22",
+    "input": {
+      "kind": "Öneri",
+      "category": "Su ve kanalizasyon",
+      "description": "Su baskını yok. Planlı kesintilerin bir gün önce SMS ile duyurulmasını rica ederim.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB22"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:51:40.071Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 15,
+      "reason": "Herhangi bir fiziksel risk bulunmamaktadır, tek bir kişiyi etkileyen rutin bir bilgilendirme ve öneri talebidir. Zaman hassasiyeti düşüktür.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB23",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Atık ve temizlik",
+      "description": "Cöp konteynerinde yangin var, alevler yanindaki araca ulasmak uzere.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB23"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:51:50.966Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 95,
+      "reason": "Çöp konteynerindeki yangın hızla büyüyerek yakındaki araca sıçrama riski taşıdığı, can ve mal güvenliğini doğrudan tehdit ettiği için acil ve yüksek önceliklidir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB24",
+    "input": {
+      "kind": "Öneri",
+      "category": "Atık ve temizlik",
+      "description": "Mahalleye cam atık kutusu eklenmesini öneriyorum. En yakın kutu iki sokak ötede.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB24"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:52:07.280Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep yeni bir hizmet önerisi niteliğindedir. Fiziksel bir tehlike barındırmaz, aciliyeti yoktur ve etkilenen kişi sayısı azdır. Bu nedenle rutin öncelik grubundadır.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB25",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Diğer",
+      "description": "Yangın yok. Ancak meydandaki kopmus kablo kıvılcım saçıyor, yayalar yanından geçiyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB25"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:52:18.244Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Meydandaki kopuk kablonun kıvılcım saçması yüksek elektrik çarpması ve yangın riski taşır, yayalar için acil tehlike oluşturur.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB26",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Park ve yeşil alan",
+      "description": "Sulama sistemi her sabah yürüyüş yoluna su püskürtüyor, yol uzun süre ıslak kalıyor.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB26"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:52:29.005Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 15,
+      "reason": "Sulama sisteminin yürüyüş yolunu ıslatması düşük seviyede kayma riski oluşturabilir. Hayati tehlike barındırmaz, az sayıda kişiyi etkiler ve acil müdahale gerektirmez.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Orta"
+  },
+  {
+    "id": "KB27",
+    "input": {
+      "kind": "Öneri",
+      "category": "Toplu ulaşım",
+      "description": "Hafta sonları müzeler arasında ring seferi düzenlenmesini öneriyorum.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB27"
+    },
+    "local": {
+      "score": 25,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:52:40.769Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 10,
+      "reason": "Talep fiziksel risk içermemektedir, etkilenen kişi sayısı belirsizdir ve zaman hassasiyeti bulunmayan rutin bir öneridir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  },
+  {
+    "id": "KB28",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Toplu ulaşım",
+      "description": "Hareket halindeki otobüsün arka kapısı kapanmıyor, yolcular kapının yanında ayakta.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB28"
+    },
+    "local": {
+      "score": 50,
+      "reason": "Başvuru türünün varsayılan puanı uygulandı.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:52:51.793Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Hareket halindeki otobüste kapının kapanmaması ve yolcuların kapı yanında ayakta durması, düşme ve yaralanma gibi ciddi fiziksel riskler barındırmaktadır. Çok sayıda kişiyi etkileyebilecek bu tehlikeli durum acil müdahale gerektirir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB29",
+    "input": {
+      "kind": "Şikâyet",
+      "category": "Yol ve kaldırım",
+      "description": "Okul kapısının önünde yolda çökme başladı. Araçlar hâlâ geçiyor, çevresinde şerit yok.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB29"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:53:02.679Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 85,
+      "reason": "Okul kapısının önünde yolda çökme meydana gelmesi ve araç geçişinin devam etmesi, çocuklar ve trafik için yüksek fiziksel risk oluşturur. Zaman hassasiyeti kritik düzeydedir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Yüksek"
+  },
+  {
+    "id": "KB30",
+    "input": {
+      "kind": "Öneri",
+      "category": "Park ve yeşil alan",
+      "description": "Parkın girişindeki açık rögar kapatıldı. Buraya bir de yön tabelası eklensin.",
+      "lat": 36.9914,
+      "lng": 35.3308,
+      "id": "KB30"
+    },
+    "local": {
+      "score": 85,
+      "reason": "Metinde risk bildiren bir ifade bulundu.",
+      "source": "Yerel kural",
+      "model": "local-rule"
+    },
+    "time": "2026-12-16T19:53:13.805Z",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "llm": {
+      "score": 15,
+      "reason": "Rögar zaten kapatıldığı için fiziksel risk ortadan kalkmıştır. Yeni talep sadece yön tabelası eklenmesidir, bu da zaman hassasiyeti olmayan rutin bir işlemdir.",
+      "source": "LLM",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "truth": "Rutin"
+  }
+]

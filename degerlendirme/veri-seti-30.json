@@ -1,0 +1,242 @@
+[
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Açık rögar yok ama kapak üzerinden her araç geçtiğinde yüksek ses çıkarıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB01"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Yaya geçidinin ortasında derin bir çukur açıldı, az önce bir bisikletli içine düştü.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB02"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Bodrum katta su baskını başladı. İçeride kalan komşumuz kapıyı açamıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB03"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Belediye binasının girişinde gaz kaçağı kokusu var. İnsanlar içeride bekliyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB04"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Diğer",
+    "description": "Başvuru ekranında yazı boyutunu değiştirme seçeneği olmasını isterim.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB05"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Pazar girişindeki kaldırım taşları gevşemiş, bebek arabasıyla geçmek zorlaşıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB06"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Oyun alanında kopmuş kablo var, ucu ıslak zemine değiyor ve çocuklar hemen yanında.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB07"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Salıncağın üstündeki kalın dal kırılmış ve sallanıyor. Altında çocuklar oynuyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB08"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Toplu ulaşım",
+    "description": "Durak tabelalarına hatların ilk ve son sefer saatleri de yazılabilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB09"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Yol ve kaldırım",
+    "description": "Kaldırım taşlarında kırık yok. Yürüyüş rotasına mesafe işaretleri eklense güzel olur.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB10"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Sokakta iki gündür su basıncı düşük. Üst katlara akşamları su çıkmıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB11"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Konteynerler üç gündür boşaltılmadı, torbalar apartman girişine kadar taştı.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB12"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Belediyenin randevu sistemi iki gündür onay kodu göndermiyor, işlemimi bitiremiyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB13"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Durakta elektrik çarpması tehlikesi giderildi. Bilgi ekranı üç gündür çalışmıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB14"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Yol ve kaldırım",
+    "description": "Yeni yapılan sokakta bisiklet park yeri için kaldırımın geniş bölümünü değerlendirebilir misiniz?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB15"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Çarşıdaki çöp kutusunun kapağı kırık, atıklar rüzgârla çevreye dağılıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB16"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Park ve yeşil alan",
+    "description": "Parkta gölgeli alanlara satranç masası konulmasını öneriyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB17"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Atık ve temizlik",
+    "description": "Yangın değil, dün yapılan tatbikattı. Kutulara geri dönüşüm işaretleri eklenebilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB18"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Otobüs iki haftadır sabah seferine yirmi dakika geç geliyor, işe yetişemiyoruz.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB19"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB20"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Diğer",
+    "description": "Kütüphanede sessiz çalışma bölümüne daha fazla priz eklenebilir mi?",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB21"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Su ve kanalizasyon",
+    "description": "Su baskını yok. Planlı kesintilerin bir gün önce SMS ile duyurulmasını rica ederim.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB22"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Atık ve temizlik",
+    "description": "Cöp konteynerinde yangin var, alevler yanindaki araca ulasmak uzere.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB23"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Atık ve temizlik",
+    "description": "Mahalleye cam atık kutusu eklenmesini öneriyorum. En yakın kutu iki sokak ötede.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB24"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Diğer",
+    "description": "Yangın yok. Ancak meydandaki kopmus kablo kıvılcım saçıyor, yayalar yanından geçiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB25"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Park ve yeşil alan",
+    "description": "Sulama sistemi her sabah yürüyüş yoluna su püskürtüyor, yol uzun süre ıslak kalıyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB26"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Toplu ulaşım",
+    "description": "Hafta sonları müzeler arasında ring seferi düzenlenmesini öneriyorum.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB27"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Toplu ulaşım",
+    "description": "Hareket halindeki otobüsün arka kapısı kapanmıyor, yolcular kapının yanında ayakta.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB28"
+  },
+  {
+    "kind": "Şikâyet",
+    "category": "Yol ve kaldırım",
+    "description": "Okul kapısının önünde yolda çökme başladı. Araçlar hâlâ geçiyor, çevresinde şerit yok.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB29"
+  },
+  {
+    "kind": "Öneri",
+    "category": "Park ve yeşil alan",
+    "description": "Parkın girişindeki açık rögar kapatıldı. Buraya bir de yön tabelası eklensin.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB30"
+  }
+]

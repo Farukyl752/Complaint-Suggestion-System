@@ -1,0 +1,30 @@
+{
+  "input": {
+    "kind": "Şikâyet",
+    "category": "Su ve kanalizasyon",
+    "description": "Acik rogar okulun tam onunde, ogrenciler su an okuldan cikiyor.",
+    "lat": 36.9914,
+    "lng": 35.3308,
+    "id": "KB20"
+  },
+  "offline": {
+    "time": "2026-12-16T19:46:48.111Z",
+    "http": 201,
+    "code": "KB-8A2D1130D7B100FB7F61",
+    "source": "Yerel kural",
+    "model": "local-rule",
+    "score": 85,
+    "reason": "Metinde risk bildiren bir ifade bulundu.",
+    "band": "Yüksek"
+  },
+  "online": {
+    "time": "2026-12-16T19:46:57.072Z",
+    "http": 201,
+    "code": "KB-2DD81D16B1ED794824CB",
+    "source": "LLM",
+    "model": "gemini-3.5-flash-lite",
+    "score": 85,
+    "reason": "Okulun hemen önünde açık rögarmut ve öğrencilerin okuldan çıkış saati olması, çocukların düşme ve yaralanma gibi ciddi fiziksel risklerle karşı karşıya olduğunu gösterir. Zaman hassasiyeti ve etkilenen kişi sayısı çok yüksektir.",
+    "band": "Yüksek"
+  }
+}
